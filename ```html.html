@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HarMuNas 2026 - Voting Finalis Favorit</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:
+      radial-gradient(circle at top right,#60a5fa 0%,transparent 20%),
+      radial-gradient(circle at bottom left,#1d4ed8 0%,transparent 20%),
+      linear-gradient(135deg,#02133b,#0b2f86,#2563eb);
+      min-height:100vh;
+      overflow-x:hidden;
+      color:white;
+    }
+
+    /* TOPBAR */
+
+    .topbar{
+      width:100%;
+      padding:20px 35px;
+      display:flex;
+      align-items:center;
+      gap:18px;
+      background:rgba(255,255,255,0.08);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid rgba(255,255,255,0.1);
+      position:sticky;
+      top:0;
+      z-index:999;
+    }
+
+    .logo{
+      width:70px;
+      height:70px;
+      border-radius:20px;
+      overflow:hidden;
+      background:white;
+      box-shadow:0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    .logo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .school h1{
+      font-size:26px;
+      font-weight:700;
+    }
+
+    .school p{
+      opacity:0.85;
+      margin-top:4px;
+    }
+
+    /* BANNER */
+
+    .banner-section{
+      width:100%;
+      padding:35px 20px 10px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .banner-box{
+      width:92%;
+      max-width:1400px;
+      height:260px;
+      border-radius:35px;
+      overflow:hidden;
+      background:rgba(255,255,255,0.08);
+      backdrop-filter:blur(12px);
+      box-shadow:0 20px 40px rgba(0,0,0,0.25);
+    }
+
+    .banner-box img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    /* HERO */
+
+    .hero{
+      text-align:center;
+      padding:45px 20px 40px;
+    }
+
+    .hero h2{
+      font-size:60px;
+      font-weight:900;
+      margin-bottom:20px;
+      text-shadow:0 10px 25px rgba(0,0,0,0.35);
+    }
+
+    .hero p{
+      max-width:850px;
+      margin:auto;
+      line-height:1.8;
+      font-size:18px;
+      opacity:0.9;
+    }
+
+    /* GRID */
+
+    .container{
+      width:92%;
+      max-width:1500px;
+      margin:auto;
+      padding-bottom:140px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:30px;
+      margin-top:50px;
+    }
+
+    /* CARD */
+
+    .card{
+      background:rgba(255,255,255,0.1);
+      border:1px solid rgba(255,255,255,0.12);
+      border-radius:30px;
+      overflow:hidden;
+      backdrop-filter:blur(14px);
+      box-shadow:0 15px 35px rgba(0,0,0,0.35);
+      transition:0.35s;
+      position:relative;
+    }
+
+    .card:hover{
+      transform:translateY(-10px) scale(1.02);
+    }
+
+    .ranking{
+      position:absolute;
+      top:15px;
+      left:15px;
+      width:52px;
+      height:52px;
+      border-radius:50%;
+      background:white;
+      color:#2563eb;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:800;
+    }
+
+    .card img{
+      width:100%;
+      height:320px;
+      object-fit:cover;
+    }
+
+    .content{
+      padding:24px;
+      text-align:center;
+    }
+
+    .content h3{
+      font-size:22px;
+      margin-bottom:8px;
+    }
+
+    .content p{
+      opacity:0.85;
+      margin-bottom:20px;
+    }
+
+    .vote-btn{
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:16px;
+      cursor:pointer;
+      font-weight:700;
+      color:white;
+      background:linear-gradient(135deg,#60a5fa,#2563eb);
+    }
+
+    .vote-count{
+      margin-top:18px;
+      font-weight:700;
+      color:#dbeafe;
+    }
+
+    /* FLOAT BUTTON */
+
+    .tabs{
+      position:fixed;
+      right:25px;
+      bottom:25px;
+      display:flex;
+      flex-direction:column;
+      gap:15px;
+      z-index:999;
+    }
+
+    .tab-btn{
+      padding:16px 22px;
+      border-radius:50px;
+      border:none;
+      background:rgba(255,255,255,0.15);
+      color:white;
+      font-weight:700;
+      cursor:pointer;
+    }
+
+    /* LOGIN */
+
+    .login-box{
+      max-width:520px;
+      margin:60px auto;
+      padding:45px;
+      border-radius:35px;
+      background:rgba(255,255,255,0.12);
+      text-align:center;
+    }
+
+    .login-box input{
+      width:100%;
+      padding:16px;
+      margin-bottom:18px;
+      border:none;
+      border-radius:16px;
+    }
+
+    .login-box button{
+      width:100%;
+      padding:16px;
+      border:none;
+      border-radius:16px;
+      background:#2563eb;
+      color:white;
+      font-weight:700;
+    }
+
+    /* CHART */
+
+    .chart-wrapper{
+      margin-top:40px;
+      background:white;
+      border-radius:35px;
+      padding:45px;
+    }
+
+    #voteChart{
+      width:100% !important;
+      height:750px !important;
+    }
+
+    .hidden{display:none;}
+
+    footer{
+      text-align:center;
+      padding:35px;
+      opacity:0.9;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+
+    <div class="logo">
+      <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=500&auto=format&fit=crop">
+    </div>
+
+    <div class="school">
+      <h1>Batari School</h1>
+      <p>HarMuNas 2026 • Voting Finalis Favorit</p>
+    </div>
+
+  </div>
+
+  <!-- BANNER -->
+  <div class="banner-section">
+    <div class="banner-box">
+      <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=1400&auto=format&fit=crop">
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h2>VOTE FINALIS FAVORITMU</h2>
+    <p>Berikan dukungan terbaik untuk finalis HarMuNas 2026 Batari School.</p>
+  </section>
+
+  <!-- VOTE -->
+  <div class="container" id="votePage">
+    <div class="grid" id="contestantGrid"></div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="container hidden" id="resultPage">
+
+    <div id="loginSection">
+      <div class="login-box">
+        <h2>Login Admin</h2>
+        <input id="username" placeholder="Username">
+        <input id="password" type="password" placeholder="Password">
+        <button onclick="loginAdmin()">Masuk</button>
+      </div>
+    </div>
+
+    <div id="chartSection" class="hidden">
+      <div class="chart-wrapper">
+        <canvas id="voteChart"></canvas>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FLOAT -->
+  <div class="tabs">
+    <button class="tab-btn" onclick="showVoteTab()">Voting</button>
+    <button class="tab-btn" onclick="showResultTab()">Hasil</button>
+  </div>
+
+  <footer>
+    © 2026 HarMuNas Batari School <br>
+    ElementaryDepartment
+  </footer>
+
+  <script>
+
+    const contestants = [
+      "Achazia Kalista Saragih","Elio Sam Royes Daya","Lionel Goklas Simarmata",
+      "Hosea Fidelis Tarigan","Faiza Aula Sitorus","Lashira Awbinsire Pane",
+      "Noela Syfayoina Elysia Br Bangun","Rafael Sibarani","Darren Amoz Gloyner Nainggolan",
+      "Gwen Abigail","Fiona Valerie Sormin","Claire Berryl Avigail Sirait",
+      "Gwen Abigail","Richelle Adraya Situmorang","Rafael Sibarani",
+      "Amora Q Tambunan","Nathania O Tambunan","Yasmine Serena Marbun",
+      "Dita Monique Purba","Jillian Nicole Linn","Charissa Nathania Sipahutar",
+      "Joseph Carsa Meliala","Juan Gavriel Axee Gracio Tampubolon",
+      "Christy Pahlira Gultom","Fuyuko Brielle Marchilla Lubis","Asheila Neguita Ginting"
+    ];
+
+    let votes = new Array(contestants.length).fill(0);
+
+    const grid = document.getElementById("contestantGrid");
+
+    contestants.forEach((name,i)=>{
+
+      const card = document.createElement("div");
+      card.className="card";
+
+      card.innerHTML=`
+        <div class="ranking">${i+1}</div>
+        <img src="https://picsum.photos/500/700?random=${i}">
+        <div class="content">
+          <h3>${name}</h3>
+          <button class="vote-btn" onclick="vote(${i})">Vote</button>
+          <div class="vote-count">Total: <span id="vote${i}">0</span></div>
+        </div>
+      `;
+
+      grid.appendChild(card);
+    });
+
+    function vote(i){
+      votes[i]++;
+      document.getElementById("vote"+i).innerText=votes[i];
+      updateChart();
+    }
+
+    function showVoteTab(){
+      document.getElementById("votePage").classList.remove("hidden");
+      document.getElementById("resultPage").classList.add("hidden");
+    }
+
+    function showResultTab(){
+      document.getElementById("votePage").classList.add("hidden");
+      document.getElementById("resultPage").classList.remove("hidden");
+    }
+
+    function loginAdmin(){
+
+      if(
+        document.getElementById("username").value==="admin" &&
+        document.getElementById("password").value==="admin123"
+      ){
+        document.getElementById("loginSection").classList.add("hidden");
+        document.getElementById("chartSection").classList.remove("hidden");
+        updateChart();
+      }else{
+        alert("Login salah");
+      }
+    }
+
+    let chart;
+
+    function updateChart(){
+
+      if(chart) chart.destroy();
+
+      chart = new Chart(document.getElementById("voteChart"),{
+        type:'bar',
+        data:{
+          labels:contestants,
+          datasets:[{
+            data:votes,
+            backgroundColor:'#2563eb',
+            borderRadius:10
+          }]
+        },
+        options:{
+          responsive:true,
+          maintainAspectRatio:false,
+          scales:{
+            y:{
+              beginAtZero:true,
+              ticks:{ stepSize:1 }
+            }
+          }
+        }
+      });
+
+    }
+
+  </script>
+
+</body>
+</html>
